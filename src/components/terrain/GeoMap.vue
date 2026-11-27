@@ -411,7 +411,7 @@ defineExpose({ invalidate: () => map.value?.invalidateSize() });
   gap: 6px;
   width: min(340px, 100%);
   padding: 4px 4px 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--paper-2) 92%, transparent);
   box-shadow: 0 0 0 1.4px var(--ink-stroke), var(--shadow-lift);
   color: var(--ink-3);
@@ -438,7 +438,7 @@ defineExpose({ invalidate: () => map.value?.invalidateSize() });
   max-height: 220px;
   overflow: auto;
   padding: 6px;
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   background: var(--paper-2);
   box-shadow: 0 0 0 1.4px var(--ink-stroke), var(--shadow-lift);
 }
@@ -446,7 +446,7 @@ defineExpose({ invalidate: () => map.value?.invalidateSize() });
   text-align: left;
   padding: 8px 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   background: transparent;
   font-size: 12.5px;
   color: var(--ink-2);
@@ -463,7 +463,7 @@ defineExpose({ invalidate: () => map.value?.invalidateSize() });
   display: grid;
   gap: 6px;
   padding: 8px;
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   background: var(--paper-2);
   box-shadow: 0 0 0 1.4px var(--ink-stroke), var(--shadow-lift);
   min-width: 168px;
@@ -484,7 +484,7 @@ defineExpose({ invalidate: () => map.value?.invalidateSize() });
   color: var(--ink-3) !important;
   font-size: 10px !important;
   padding: 1px 8px !important;
-  border-radius: 10px 0 0 0;
+  border-radius: var(--r-sm) 0 0 0;
 }
 .leaflet-control-attribution a {
   color: var(--ink-3) !important;
@@ -506,7 +506,7 @@ defineExpose({ invalidate: () => map.value?.invalidateSize() });
   box-shadow: none;
   font: 500 11px var(--f-mono);
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
 }
 .leaflet-tooltip::before {
   display: none;

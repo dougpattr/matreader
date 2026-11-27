@@ -6,6 +6,7 @@ import { computed, defineAsyncComponent } from 'vue';
 import { useAppActions } from '@/app/actions';
 import EmptyState from '@/components/ink/EmptyState.vue';
 import Icon from '@/components/ink/Icon.vue';
+import PixelCreature from '@/components/ink/PixelCreature.vue';
 import Tile from '@/components/ink/Tile.vue';
 import FitControls from '@/components/terrain/FitControls.vue';
 import GeoCanvas from '@/components/terrain/GeoCanvas.vue';
@@ -36,6 +37,7 @@ const shifted = computed(() => {
 <template>
   <Tile id="terreno" :index="4" title="Terreno" :sub="sub" picto="mountain" accent="sage" expandable style="--i: 3">
     <template #tools>
+      <PixelCreature kind="bee" :size="24" label="Abelha topógrafa" />
       <ion-segment :value="terrain.mode" class="mode-seg" aria-label="Modo do terreno" @ion-change="terrain.setMode($event.detail.value as 'sat' | 'draw')">
         <ion-segment-button value="sat"><ion-label>Satélite</ion-label></ion-segment-button>
         <ion-segment-button value="draw"><ion-label>Desenho</ion-label></ion-segment-button>
@@ -117,7 +119,7 @@ const shifted = computed(() => {
   gap: 6px;
   align-items: center;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-sm);
   background: var(--paper-2);
   box-shadow: 0 0 0 1.2px var(--ink-stroke);
   font-size: 12px;
@@ -131,7 +133,7 @@ const shifted = computed(() => {
   z-index: 650;
   max-width: min(92%, 440px);
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: var(--r-sm);
   background: var(--ink);
   color: var(--paper-2);
   font-size: 12.5px;

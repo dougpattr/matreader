@@ -248,7 +248,7 @@ function seeChecks() {
   flex: 1;
   min-width: 100px;
   height: 6px;
-  border-radius: 99px;
+  border-radius: var(--r-sm);
   background: var(--paper-4);
   overflow: hidden;
 }
@@ -256,7 +256,7 @@ function seeChecks() {
   display: block;
   height: 100%;
   background: var(--ok);
-  border-radius: 99px;
+  border-radius: var(--r-sm);
   transition: width var(--d3) var(--ease);
 }
 .see {

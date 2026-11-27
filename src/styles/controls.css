@@ -1,8 +1,7 @@
 /* ==========================================================================
    CONTROLES — um sistema só para botão, botão de ícone, campo, seletor,
    segmento e interruptor.
-   Regra da casa: o que se clica é pílula com contorno de nanquim e um fio
-   interno (o "selo" gravado); o que guarda conteúdo é cartão. Três alturas
+   Os controles usam geometria pixelada e contorno nítido. Três alturas
    (34 · 42 · 52 px; 40 · 44 · 52 no toque) para tudo alinhar na mesma linha.
    No hover, a tinta enche o botão da esquerda para a direita e sai pela
    direita — o gesto de passar o pincel.
@@ -201,7 +200,7 @@
   height: var(--b-h);
   flex: none;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--r-md);
   border: var(--edge) solid var(--b-edge);
   background: var(--b-bg);
   color: var(--b-fg);
@@ -218,7 +217,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: 50%;
+  border-radius: inherit;
   background: var(--b-fill);
   transform: scale(0);
   transition: transform var(--d3) var(--spring);
@@ -227,7 +226,7 @@
   content: '';
   position: absolute;
   inset: 2.5px;
-  border-radius: 50%;
+  border-radius: inherit;
   border: 1px solid var(--b-ring);
   pointer-events: none;
 }
@@ -242,7 +241,7 @@
 .ink-round:focus-visible {
   outline: 2px solid var(--slate-2);
   outline-offset: 3px;
-  border-radius: 50%;
+  border-radius: var(--r-md);
 }
 .ink-round.sm {
   --b-h: var(--h-sm);
@@ -419,7 +418,7 @@ textarea.input {
   width: 38px;
   height: 38px;
   flex: none;
-  border-radius: 50%;
+  border-radius: var(--r-sm);
   background: var(--slate-soft);
   color: var(--slate-2);
 }

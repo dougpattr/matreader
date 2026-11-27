@@ -85,7 +85,7 @@ function reset() {
   gap: var(--s3);
   padding: var(--s3) var(--s4);
   width: min(360px, 100%);
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: color-mix(in srgb, var(--paper-2) 95%, transparent);
   box-shadow: 0 0 0 1.4px var(--ink-stroke), var(--shadow-pop);
 }

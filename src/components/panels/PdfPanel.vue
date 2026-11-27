@@ -134,7 +134,7 @@ function clearAll() {
   width: 32px;
   height: 40px;
   margin: 6px 10px 6px 8px;
-  border-radius: 4px;
+  border-radius: var(--r-sm);
   overflow: hidden;
   background: var(--paper-4);
   font: 700 9px var(--f-ui);

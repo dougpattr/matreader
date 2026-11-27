@@ -63,7 +63,7 @@ const emit = defineEmits<{ close: [] }>();
   width: 48px;
   height: 48px;
   flex: none;
-  border-radius: 50%;
+  border-radius: var(--r-sm);
   background: var(--slate-soft);
   color: var(--slate-2);
 }

@@ -6,6 +6,7 @@ import { useAppActions } from '@/app/actions';
 import Icon from '@/components/ink/Icon.vue';
 import JourneyPath from '@/components/ink/JourneyPath.vue';
 import LetterReveal from '@/components/ink/LetterReveal.vue';
+import PixelCreature from '@/components/ink/PixelCreature.vue';
 import Tile from '@/components/ink/Tile.vue';
 import { fmtClock, fmtDuration, fmtInt, timeAgo } from '@/core/format';
 import { METHOD_LABEL, type TextMethod } from '@/services/extract/text-extraction';
@@ -41,6 +42,7 @@ const recent = computed(() => flow.history.slice(0, 4));
 
     <div class="status">
       <span class="chip" :class="connection.chip"><Icon name="plug" size="sm" />{{ connection.text }}</span>
+      <PixelCreature class="journey-mascot" kind="ant" :size="24" label="Formiga organizadora" />
       <span v-if="flow.ping.result" class="muted small">respondeu em {{ flow.ping.result.ms }} ms {{ timeAgo(flow.ping.at) }}</span>
       <button
         type="button"
@@ -183,13 +185,12 @@ const recent = computed(() => flow.history.slice(0, 4));
 .subtitle {
   position: relative;
   padding: var(--s3) var(--s4);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: var(--paper-3) var(--grain);
-  box-shadow: 0 0 0 1.3px var(--ink-stroke);
+  border: var(--edge) solid var(--ink-stroke);
   font-size: 13.5px;
   line-height: 1.5;
   min-height: 48px;
-  clip-path: polygon(0 4%, 3% 0, 97% 2%, 100% 0, 99% 96%, 100% 100%, 2% 98%, 0 100%);
 }
 .run-row {
   display: flex;

@@ -171,7 +171,7 @@ function toggleSearch() {
   flex: none;
   min-height: 30px;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-sm);
   border: 1px solid var(--line-2);
   background: var(--paper-3);
   font: 700 10.5px/1.3 var(--f-ui);
@@ -195,7 +195,7 @@ function toggleSearch() {
   align-items: center;
   gap: 6px;
   padding: 2px 4px 2px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-sm);
   background: var(--paper-3);
   box-shadow: inset 0 0 0 1px var(--line-2);
   color: var(--ink-3);

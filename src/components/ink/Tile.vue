@@ -1,7 +1,6 @@
 <script setup lang="ts">
-/* Bloco do painel — a "carta" do tríptico: moldura de nanquim viva (ferve
-   e solta uma faísca no hover), cantos ornamentais em hachura, pictograma
-   que respira, número da seção e ferramentas. Pode abrir em tela cheia
+/* Bloco de painel com contorno geométrico, número da seção e ferramentas.
+   Pode abrir em tela cheia
    (modo foco) sem sair da página.
    Chegada: quando o usuário pula para o bloco (menu, atalho 1–8), a
    navegação dispara o evento "arrive" depois que a rolagem assenta; o
@@ -12,7 +11,6 @@
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue';
 import { useUiStore, type PanelId } from '@/stores/ui';
 import Icon from './Icon.vue';
-import InkFrame from './InkFrame.vue';
 import Picto from './Picto.vue';
 
 const props = withDefaults(
@@ -54,25 +52,18 @@ onBeforeUnmount(() => clearTimeout(arriveTimer));
 <template>
   <section
     :id="`painel-${id}`"
-    class="tile live-frame"
+    class="tile"
     :class="[`accent-${accent}`, { 'is-focus': focused, flush, hero, arriving }]"
     :aria-labelledby="`titulo-${id}`"
     :data-panel="id"
     @arrive="onArrive"
   >
-    <InkFrame :seed="id" :radius="18" :draw="!ui.still" live />
-    <template v-if="!hero">
-      <svg class="corner corner-l" viewBox="0 0 40 40" aria-hidden="true"><path d="M1 39V1h38A38 38 0 0 0 1 39z" /><path class="rays" pathLength="1" d="M1 1l8 30M1 1l16 22M1 1l24 15M1 1l31 7" /></svg>
-      <svg class="corner corner-r" viewBox="0 0 40 40" aria-hidden="true"><path d="M39 39V1H1a38 38 0 0 1 38 38z" /><path class="rays" pathLength="1" d="M39 1l-8 30M39 1L23 23M39 1L15 16M39 1L8 8" /></svg>
-    </template>
-
     <header class="tile-head">
       <span class="tile-label">
         <span class="tile-picto"><Picto :name="picto" :size="30" /></span>
         <span class="tile-titles">
           <h2 :id="`titulo-${id}`">
             <span class="tile-num">{{ num }}</span>{{ title }}
-            <svg class="pen-ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 36C14 25 38 9 98 8s98 7 96 22-42 23-98 23S4 46 9 30c3-10 20-17 44-20" /></svg>
           </h2>
           <span v-if="sub" class="tile-sub">{{ sub }}</span>
         </span>
@@ -113,6 +104,7 @@ onBeforeUnmount(() => clearTimeout(arriveTimer));
   min-height: 0;
   background-color: var(--paper-2);
   background-image: var(--grain);
+  border: var(--edge) solid var(--ink-stroke);
   border-radius: var(--tile-r);
   box-shadow: var(--shadow-lift);
   isolation: isolate;
@@ -147,44 +139,6 @@ onBeforeUnmount(() => clearTimeout(arriveTimer));
   }
 }
 
-/* cantos ornamentais (hachura em leque, como as peças do tríptico) */
-.corner {
-  position: absolute;
-  top: 0;
-  width: 28px;
-  height: 28px;
-  z-index: 2;
-  pointer-events: none;
-  fill: var(--accent-soft);
-  stroke: var(--accent);
-  stroke-width: 1;
-  opacity: 0.9;
-}
-.corner .rays {
-  fill: none;
-  stroke-width: 0.8;
-  stroke-dasharray: 1;
-  opacity: 0.7;
-}
-@media (hover: hover) {
-  .tile:hover .corner .rays {
-    animation: rays-draw 0.9s var(--ease);
-  }
-}
-@keyframes rays-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-.corner-l {
-  left: 0;
-  border-top-left-radius: var(--tile-r);
-}
-.corner-r {
-  right: 0;
-  border-top-right-radius: var(--tile-r);
-}
-
 /* ---------- cabeça ---------- */
 .tile-head {
   position: relative;
@@ -207,7 +161,7 @@ onBeforeUnmount(() => clearTimeout(arriveTimer));
   width: 42px;
   height: 42px;
   flex: none;
-  border-radius: 50%;
+  border-radius: var(--r-sm);
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -225,7 +179,7 @@ onBeforeUnmount(() => clearTimeout(arriveTimer));
   align-items: baseline;
   gap: 8px;
   font: 700 13px/1.2 var(--f-ui);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -274,7 +228,7 @@ onBeforeUnmount(() => clearTimeout(arriveTimer));
   gap: var(--s2);
   flex-wrap: wrap;
   padding: var(--s3) var(--tile-pad);
-  border-top: 1px dashed var(--line-2);
+  border-top: var(--edge) solid var(--line-2);
 }
 
 /* ---------- hero: etiqueta de vidro sobre a paisagem ---------- */
@@ -291,13 +245,10 @@ onBeforeUnmount(() => clearTimeout(arriveTimer));
   gap: 10px;
   max-width: 100%;
   padding: 5px 18px 5px 5px;
-  border-radius: var(--r-pill);
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(12px) saturate(1.2);
-  backdrop-filter: blur(12px) saturate(1.2);
-  box-shadow:
-    0 0 0 var(--edge) var(--ink-stroke),
-    var(--shadow-lift);
+  border: var(--edge) solid var(--ink-stroke);
+  border-radius: var(--r-card);
+  background: var(--paper-2);
+  box-shadow: var(--shadow-lift);
   pointer-events: auto;
 }
 .hero .tile-picto {
@@ -335,63 +286,18 @@ onBeforeUnmount(() => clearTimeout(arriveTimer));
   }
 }
 .arriving .tile-picto {
-  animation: picto-hop 0.8s var(--spring);
+  animation: picto-hop 0.8s steps(4, end);
 }
 @keyframes picto-hop {
-  30% {
-    transform: translateY(-6px) scale(1.12) rotate(-8deg);
+  25% {
+    transform: translateY(-4px);
   }
-  60% {
-    transform: translateY(1px) scale(0.97) rotate(3deg);
+  50% {
+    transform: translateY(0);
   }
-}
-/* o círculo de caneta em volta do título */
-.pen-ring {
-  position: absolute;
-  left: -16px;
-  top: -12px;
-  width: calc(100% + 34px);
-  height: calc(100% + 24px);
-  overflow: visible;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  pointer-events: none;
-  opacity: 0;
-}
-.pen-ring path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-.arriving .pen-ring {
-  animation: ring-fade 2s var(--ease) forwards;
-}
-.arriving .pen-ring path {
-  animation: ring-draw 0.75s var(--ease) 0.12s forwards;
-}
-@keyframes ring-fade {
-  0%,
-  72% {
-    opacity: 1;
+  75% {
+    transform: translateY(-2px);
   }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes ring-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-/* sem movimento: só a moldura muda de cor (motion.css), e o círculo aparece inteiro */
-:root.still .arriving .pen-ring {
-  animation: none;
-  opacity: 1;
-}
-:root.still .arriving .pen-ring path {
-  animation: none;
-  stroke-dashoffset: 0;
 }
 
 /* ---------- modo foco: o bloco ocupa a tela, o resto fica sob um véu ---------- */
@@ -417,9 +323,6 @@ onBeforeUnmount(() => clearTimeout(arriveTimer));
 }
 
 @media (max-width: 991px) {
-  .tile {
-    --tile-r: 16px;
-  }
   .tile-head {
     min-height: 60px;
     padding-top: 14px;

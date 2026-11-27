@@ -6,6 +6,7 @@ import { computed, ref, watch } from 'vue';
 import { useAppActions } from '@/app/actions';
 import Icon from '@/components/ink/Icon.vue';
 import LandscapeScene from '@/components/ink/LandscapeScene.vue';
+import PixelCreature from '@/components/ink/PixelCreature.vue';
 import Tile from '@/components/ink/Tile.vue';
 import { useDropZone } from '@/composables/useDropZone';
 import { useFlowStore } from '@/stores/flow';
@@ -46,6 +47,7 @@ function openPrompt() {
         <div class="sign-wrap">
           <p class="cartel" :class="{ busy: flow.busy }" aria-live="polite">
             <Icon :name="flow.busy ? 'clock' : state === 'done' ? 'check' : 'arrow-down'" size="sm" :class="{ spin: flow.busy }" />
+            <PixelCreature kind="spider" :size="18" label="Aranha cartógrafa" />
             <span>{{ title }}</span>
           </p>
         </div>
@@ -53,11 +55,6 @@ function openPrompt() {
     </div>
 
     <div class="sheet">
-      <svg class="sheet-edge" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true">
-        <path class="edge-fill" d="M0 9C40 3 76 12 118 8s78-6 120-1 84 7 120 2c18-2 32-1 42 1v8H0z" />
-        <path class="edge-line" d="M0 9C40 3 76 12 118 8s78-6 120-1 84 7 120 2c18-2 32-1 42 1" />
-      </svg>
-
       <div class="cta">
         <button type="button" class="btn btn--primary btn--lg btn--block" :disabled="flow.busy" @click="actions.pickAndConvert()">
           <Icon name="bolt" class="idle" />Converter com IA<Icon name="arrow-right" class="go" />
@@ -114,24 +111,22 @@ function openPrompt() {
   gap: 10px;
   max-width: 100%;
   padding: 10px 20px 10px 16px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: var(--paper-2) var(--grain);
-  box-shadow:
-    0 0 0 1.6px var(--ink-stroke),
-    4px 4px 0 0 rgba(30, 28, 36, 0.16);
-  font: 700 11.5px/1.3 var(--f-ui);
-  letter-spacing: 0.1em;
+  box-shadow: 0 0 0 2px var(--ink-stroke), 4px 4px 0 rgba(32, 37, 34, 0.18);
+  font: 700 11.5px/1.4 var(--f-ui);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink);
-  transform-origin: 50% -20px;
-  animation: sign-swing 6s var(--ease-in-out) infinite;
+  transform-origin: center;
+  animation: sign-swing 6s steps(2, end) infinite;
 }
 .cartel .ink-icon {
   flex: none;
-  color: var(--rose-ink);
+  color: var(--slate-2);
 }
 .cartel .i-arrow-down {
-  animation: nudge 1.6s var(--ease-in-out) infinite;
+  animation: nudge 1.6s steps(2, end) infinite;
 }
 .cartel span {
   overflow: hidden;
@@ -139,60 +134,39 @@ function openPrompt() {
   white-space: nowrap;
 }
 .is-over .cartel {
-  animation: sign-hop 0.7s var(--spring) infinite alternate;
-  box-shadow:
-    0 0 0 2px var(--rose-ink),
-    4px 4px 0 0 rgba(151, 74, 64, 0.25);
+  animation: sign-hop 0.7s steps(2, end) infinite alternate;
+  box-shadow: 0 0 0 2px var(--slate-2), 4px 4px 0 color-mix(in srgb, var(--slate-2) 28%, transparent);
 }
 @keyframes sign-swing {
   0%,
   100% {
-    transform: rotate(-2.2deg);
+    transform: translateY(0);
   }
   50% {
-    transform: rotate(-0.4deg);
+    transform: translateY(1px);
   }
 }
 @keyframes sign-hop {
   to {
-    transform: translateY(-5px) rotate(-1deg) scale(1.03);
+    transform: translateY(-4px);
   }
 }
 @keyframes nudge {
   50% {
-    transform: translateY(3px);
+    transform: translateY(2px);
   }
 }
 
-/* a folha de papel por cima do pé da paisagem, com a borda rasgada à mão */
+/* ações em superfície separada por uma faixa nítida */
 .sheet {
   position: relative;
   z-index: 3;
   display: grid;
   gap: var(--s4);
-  margin-top: -14px;
-  padding: 16px var(--tile-pad) calc(var(--tile-pad) + 2px);
-  border-radius: 0 0 var(--tile-r) var(--tile-r);
+  margin-top: 0;
+  padding: var(--s4) var(--tile-pad) calc(var(--tile-pad) + 2px);
+  border-top: var(--edge) solid var(--ink-stroke);
   background: var(--paper-2) var(--grain);
-}
-.sheet-edge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -13px;
-  width: 100%;
-  height: 16px;
-  overflow: visible;
-}
-.edge-fill {
-  fill: var(--paper-2);
-}
-.edge-line {
-  fill: none;
-  stroke: var(--ink-stroke);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
 }
 .cta {
   display: grid;

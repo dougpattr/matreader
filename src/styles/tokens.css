@@ -1,59 +1,73 @@
 /* ==========================================================================
-   FICHA DO SISTEMA VISUAL — "Papel & Tinta"
-   Inspirado no Nomadic Tribe (makemepulse 2019): papel creme com grão,
-   ardósia, traço de nanquim, rosa-pó, sálvia e mostarda. Toda cor, medida
-   e tempo vive aqui. Pares texto/fundo medidos em ≥ 4,5:1.
+   Sistema visual MatReader — pixel editorial, contraste alto e acentos minerais.
    ========================================================================== */
 :root {
   color-scheme: light;
 
-  /* papel */
-  --paper: #f4ede3;
-  --paper-2: #fbf7f1;
-  --paper-3: #ece3d5;
-  --paper-4: #e2d7c6;
+  /* superfícies claras */
+  --paper: #f1f0e8;
+  --paper-2: #faf9f3;
+  --paper-3: #e5e5dc;
+  --paper-4: #d0d2c9;
 
-  /* tinta */
-  --ink: #1e1c24;
-  --ink-2: #474457;
-  --ink-3: #66637a;
-  --line: rgba(30, 28, 36, 0.13);
-  --line-2: rgba(30, 28, 36, 0.24);
-  --ink-stroke: #24222b;
+  /* texto e contornos */
+  --ink: #202522;
+  --ink-2: #3d4740;
+  --ink-3: #535d55;
+  --line: rgba(32, 37, 34, 0.18);
+  --line-2: rgba(32, 37, 34, 0.34);
+  --ink-stroke: #252b27;
 
-  /* ardósia (a cor-marca do Nomadic Tribe) */
-  --slate: #5f6787;
-  --slate-2: #4b5373;
-  --slate-3: #7a84a3;
-  --slate-soft: #e3e5ee;
-  --on-slate: #fbf7f1;
+  /* verde mineral: marca, foco e ações principais */
+  --slate: #536d59;
+  --slate-2: #405847;
+  --slate-3: #71917a;
+  --slate-soft: #dce5dc;
+  --on-slate: #ffffff;
 
-  /* paleta das ilustrações */
-  --rose: #e4b4a9;
-  --rose-ink: #974a40;
-  --rose-soft: #f5e2dc;
-  --sage: #9cb8b3;
-  --teal: #3f7470;
-  --teal-soft: #dcebe7;
-  --mustard: #e5c35b;
-  --mustard-ink: #765909;
-  --mustard-soft: #f6eac6;
-  --sky: #8ba7c5;
-  --sky-soft: #e1e9f2;
+  /* acentos minerais */
+  --rose: #e4b7aa;
+  --rose-ink: #914b3b;
+  --rose-soft: #f2e0d9;
+  --sage: #9bb9a5;
+  --teal: #326c5f;
+  --teal-soft: #dce9e2;
+  --mustard: #e5c779;
+  --mustard-ink: #674f16;
+  --mustard-soft: #f1e8cd;
+  --sky: #98b3ba;
+  --sky-soft: #e0e9e9;
+
+  /* criaturas estáticas dos painéis */
+  --spider: #526d76;
+  --spider-deep: #354d55;
+  --ant: #9a5745;
+  --ant-deep: #6f3d32;
+  --ant-leaf: #4b7053;
+  --bee: #846819;
+  --bee-deep: #4d421f;
+  --bee-wing: #78979a;
+
+  /* marca e navegação */
+  --brand: #303934;
+  --brand-2: #252d28;
+  --on-brand: #faf9f3;
+  --on-brand-2: rgba(250, 249, 243, 0.78);
+  --brand-accent: #d4ae62;
 
   /* estados */
-  --ok: #2c6b54;
-  --ok-soft: #dcece3;
-  --warn: #765909;
-  --warn-soft: #f6eac6;
-  --bad: #a13b32;
-  --bad-soft: #f6dedb;
-  --info: #4b5373;
-  --info-soft: #e3e5ee;
+  --ok: #286347;
+  --ok-soft: #dce9e0;
+  --warn: #72571c;
+  --warn-soft: #f1e8cd;
+  --bad: #9b3933;
+  --bad-soft: #f3dfda;
+  --info: #405847;
+  --info-soft: #dce5dc;
 
-  /* grão do papel (SVG procedural, sem imagem externa) */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .11 0 0 0 0 .14 0 0 0 .085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --hatch: repeating-linear-gradient(-45deg, transparent 0 5px, var(--line) 5px 6px);
+  /* textura quadriculada muito leve, sem fotografia/grão */
+  --grain: none;
+  --hatch: repeating-linear-gradient(-45deg, transparent 0 6px, var(--line) 6px 7px);
 
   /* tipografia */
   --f-ui: 'Montserrat', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
@@ -79,24 +93,24 @@
   --gutter: 16px;
   --tile-pad: 16px;
 
-  /* forma — regra da casa: o que se clica é pílula, o que guarda é cartão */
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-card: 18px;
-  --r-pill: 999px;
-  --r-arch: 999px 999px 18px 18px;
-  --stroke: 1.6px;
-  --edge: 1.5px;
+  /* geometria pixelada; cantos retos, sem botões em cápsula */
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 3px;
+  --r-card: 3px;
+  --r-pill: 2px;
+  --r-arch: 3px 3px 2px 2px;
+  --stroke: 2px;
+  --edge: 2px;
 
   /* controles: três alturas para tudo alinhar na mesma linha */
   --h-sm: 34px;
   --h-md: 42px;
   --h-lg: 52px;
 
-  /* sombra de papel */
-  --shadow-lift: 0 1px 0 rgba(30, 28, 36, 0.05), 0 16px 32px -22px rgba(30, 28, 36, 0.45);
-  --shadow-pop: 0 30px 70px -30px rgba(30, 28, 36, 0.6);
+  /* sombra em degraus, como um sprite */
+  --shadow-lift: 0 2px 0 rgba(32, 37, 34, 0.10), 4px 4px 0 rgba(32, 37, 34, 0.12);
+  --shadow-pop: 6px 6px 0 rgba(32, 37, 34, 0.28);
 
   /* movimento — easeOutCubic, a curva do site de referência */
   --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
@@ -107,56 +121,69 @@
   --d3: 480ms;
   --d4: 820ms;
 
-  /* ilhas flutuantes (cabeçalho e, no celular, a barra de abas) */
+  /* cabeçalho flutuante; no celular, menu inferior preso à base */
   --header-h: 60px;
   --tabbar-h: 62px;
   --float-gap: 14px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --float-top: calc(var(--safe-top) + var(--float-gap) + var(--header-h) + var(--float-gap));
-  --float-bottom: calc(var(--safe-bottom) + var(--float-gap) + var(--tabbar-h) + var(--float-gap));
+  /* área do sistema embaixo: a maior que pode aparecer (borda a borda no Android) */
+  --safe-max-bottom: max(var(--safe-bottom), env(safe-area-max-inset-bottom, 0px));
+  /* espaço que o menu inferior (preso à base) ocupa sobre o conteúdo */
+  --float-bottom: calc(var(--tabbar-h) + var(--safe-max-bottom));
   --glass: color-mix(in srgb, var(--paper-2) 82%, transparent);
 }
 
 :root.theme-noite {
   color-scheme: dark;
-  --paper: #232637;
-  --paper-2: #2b2f44;
-  --paper-3: #1d2030;
-  --paper-4: #383d57;
-  --ink: #f1e9dd;
-  --ink-2: #d2c9bd;
-  --ink-3: #aaa3b2;
-  --line: rgba(241, 233, 221, 0.13);
-  --line-2: rgba(241, 233, 221, 0.26);
-  --ink-stroke: #e9e1d4;
-  --slate: #aab2d4;
-  --slate-2: #c5cbe8;
-  --slate-3: #8f98bf;
-  --slate-soft: #363c58;
-  --on-slate: #1d2030;
-  --rose: #e8b9ae;
-  --rose-ink: #f1b4a7;
-  --rose-soft: #47313a;
-  --sage: #9cc0ba;
-  --teal: #8fd0c6;
-  --teal-soft: #22403f;
-  --mustard: #e9c766;
-  --mustard-ink: #f1d47c;
-  --mustard-soft: #433a1d;
-  --sky: #9db8d6;
-  --sky-soft: #2a3650;
-  --ok: #92d8b7;
-  --ok-soft: #1f3a33;
-  --warn: #f1d47c;
-  --warn-soft: #433a1d;
-  --bad: #ff9d92;
-  --bad-soft: #4a2727;
-  --info: #c5cbe8;
-  --info-soft: #363c58;
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .92 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --shadow-lift: 0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 32px -20px rgba(0, 0, 0, 0.85);
-  --shadow-pop: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  --paper: #1b1e1d;
+  --paper-2: #242825;
+  --paper-3: #2d322f;
+  --paper-4: #3a403c;
+  --ink: #f2f1e9;
+  --ink-2: #d7dad3;
+  --ink-3: #b6bdb5;
+  --line: rgba(242, 241, 233, 0.16);
+  --line-2: rgba(242, 241, 233, 0.32);
+  --ink-stroke: #eceee6;
+  --slate: #9bbba4;
+  --slate-2: #b2cbb7;
+  --slate-3: #7b9d85;
+  --slate-soft: #303b33;
+  --on-slate: #171b18;
+  --rose: #e0b3a4;
+  --rose-ink: #f0b9a9;
+  --rose-soft: #45312c;
+  --sage: #a6c5aa;
+  --teal: #90c8b2;
+  --teal-soft: #243b32;
+  --mustard: #eacb76;
+  --mustard-ink: #f0d47f;
+  --mustard-soft: #433b24;
+  --sky: #a1bdc5;
+  --sky-soft: #2c3b3d;
+  --spider: #a1bdc5;
+  --spider-deep: #506974;
+  --ant: #e3a38b;
+  --ant-deep: #73493c;
+  --ant-leaf: #9db89a;
+  --bee: #edcc75;
+  --bee-deep: #5b4f2e;
+  --bee-wing: #a8c6c4;
+  --brand: #303934;
+  --brand-2: #252d28;
+  --brand-accent: #d8b768;
+  --ok: #91d0a8;
+  --ok-soft: #233a2c;
+  --warn: #f0d47f;
+  --warn-soft: #433b24;
+  --bad: #f0a29b;
+  --bad-soft: #472b28;
+  --info: #b2cbb7;
+  --info-soft: #303b33;
+  --shadow-lift: 0 2px 0 rgba(0, 0, 0, 0.28), 4px 4px 0 rgba(0, 0, 0, 0.24);
+  --shadow-pop: 6px 6px 0 rgba(0, 0, 0, 0.5);
 }
 
 @media (max-width: 991px) {

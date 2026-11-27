@@ -289,7 +289,7 @@ code {
   font-family: var(--f-mono);
   font-size: 0.92em;
   padding: 1px 6px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: var(--paper-3);
 }
 .about {

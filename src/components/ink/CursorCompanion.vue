@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
   width: 28px;
   height: 28px;
   flex: none;
-  border-radius: 50%;
+  border-radius: var(--r-sm);
   background: var(--rose-ink);
   color: var(--paper-2);
 }

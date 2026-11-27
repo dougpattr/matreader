@@ -1,15 +1,10 @@
 <script setup lang="ts">
-/* Cabeçalho flutuante: uma ilha de papel que paira sobre o conteúdo, com
-   folga em todos os lados. Marca escrita (sem monograma) com um traço de
-   pena por baixo; no desktop, atalhos para os blocos com uma pílula de
-   papel que desliza (com mola) até o bloco ativo — o mesmo selo dos
-   segmentos e da barra de abas; à direita, as ações globais em botões
-   redondos. Sai de cena no modo tela cheia. */
+/* Cabeçalho geométrico com atalhos para os blocos e ações globais.
+   Sai de cena no modo tela cheia. */
 import { IonHeader } from '@ionic/vue';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useAppActions } from '@/app/actions';
 import Icon from '@/components/ink/Icon.vue';
-import InkFrame from '@/components/ink/InkFrame.vue';
 import { useLibraryStore } from '@/stores/library';
 import { useMatriculaStore } from '@/stores/matricula';
 import { useModalsStore } from '@/stores/modals';
@@ -58,12 +53,10 @@ onBeforeUnmount(() => ro?.disconnect());
 
 <template>
   <ion-header class="app-header" :class="{ desk: ui.isDesktop, away: !!ui.focusPanel }">
-    <div class="island live-frame">
-      <InkFrame seed="cabecalho" :radius="40" :jitter="0.9" :draw="!ui.still" live />
-
+    <div class="island">
       <a class="brand" href="#/tabs/inicio" aria-label="MatReader — início">
         <span class="word" aria-hidden="true"><span class="w-mat">Mat</span><span class="w-reader">Reader</span><i class="w-drop" /></span>
-        <svg class="swash" viewBox="0 0 132 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7.4C26 3.6 58 3.2 92 4.4c14 .5 26 .2 38-1.6-11 3.4-24 4.6-38 4.6-30 0-58-.6-90 0z" /></svg>
+        <span class="word-rule" aria-hidden="true" />
         <small v-if="ui.isDesktop" class="tagline">matrículas · terreno · acervo</small>
         <small v-else-if="title" class="tagline">{{ title }}</small>
       </a>
@@ -164,7 +157,7 @@ onBeforeUnmount(() => ro?.disconnect());
   text-decoration: none;
 }
 .brand:focus-visible {
-  border-radius: 10px;
+  border-radius: var(--r-sm);
 }
 .word {
   display: inline-flex;
@@ -181,43 +174,21 @@ onBeforeUnmount(() => ro?.disconnect());
   width: 6px;
   height: 6px;
   margin-left: 3px;
-  border-radius: 50% 50% 50% 0;
-  background: var(--rose-ink);
-  transform: rotate(-45deg);
-  animation: drop-fall 6s var(--ease-in-out) 1.4s infinite;
+  background: var(--brand-accent);
 }
-@keyframes drop-fall {
-  0%,
-  86%,
-  100% {
-    transform: rotate(-45deg) translate(0, 0);
-  }
-  90% {
-    transform: rotate(-45deg) translate(1.5px, -3px);
-  }
-  94% {
-    transform: rotate(-45deg) translate(-0.5px, 1px);
-  }
-}
-/* pincelada sob "Reader": fina nas pontas, cheia no meio */
-.swash {
+/* sublinhado de um pixel reforça a marca sem competir com o conteúdo */
+.word-rule {
+  display: block;
   width: 62%;
-  height: 6px;
+  height: 4px;
   margin: 0 0 1px 34%;
-  overflow: visible;
-  fill: var(--rose-ink);
-  opacity: 0.85;
+  background: var(--brand-accent);
   transform-origin: left center;
-  animation: swash-in 0.9s var(--ease) 0.5s backwards;
+  transition: transform var(--d2) steps(4, end);
 }
 @media (hover: hover) {
-  .brand:hover .swash {
-    animation: swash-in 0.6s var(--ease);
-  }
-}
-@keyframes swash-in {
-  from {
-    transform: scaleX(0);
+  .brand:hover .word-rule {
+    transform: scaleX(1.2);
   }
 }
 .tagline {
@@ -285,7 +256,7 @@ onBeforeUnmount(() => ro?.disconnect());
     0 0 0 var(--edge) var(--ink-stroke),
     inset 0 0 0 2px var(--paper-2),
     inset 0 0 0 3px var(--line-2),
-    0 6px 14px -8px rgba(30, 28, 36, 0.45);
+    4px 4px 0 rgba(32, 37, 34, 0.14);
   pointer-events: none;
   opacity: 0;
   transition:

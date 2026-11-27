@@ -212,6 +212,17 @@ onBeforeUnmount(() => host.value?.removeEventListener('pointermove', onMove));
   overflow: hidden;
   isolation: isolate;
 }
+.scene::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ink-stroke) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink-stroke) 8%, transparent) 1px, transparent 1px);
+  background-size: 4px 4px;
+  content: '';
+  pointer-events: none;
+}
 .scene.night-start {
   --start: -0.68;
 }
@@ -223,6 +234,9 @@ onBeforeUnmount(() => host.value?.removeEventListener('pointermove', onMove));
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+  filter: saturate(0.78);
 }
 .px {
   transition: transform 0.7s var(--ease);
